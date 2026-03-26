@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gender Equality</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff4ecd, #7b2ff7);
+    color: white;
+    min-height: 100vh;
+}
+
+/* NAV */
+header {
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+
+header button:hover {
+    color: #ffd1f7;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.active {
+    display: block;
+}
+
+/* HOME IMAGE + TEXT */
+.home-content {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.home-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.home-item:hover {
+    transform: scale(1.02);
+}
+
+.home-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.home-text {
+    text-align: left;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .home-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home-text {
+        text-align: center;
+    }
+}
+
+/* MEMBERS */
+.members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 30%;
+    border-radius: 15px;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('members')">Members</button>
+    <button onclick="showSection('gallery')">Gallery</button>
+</header>
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <h1>Gender Equality</h1>
+    <p>Gender equality means that all people—regardless of whether they are male, female, or any gender identity—have the same rights, opportunities, and treatment.</p>
+
+    <div class="home-content">
+
+        <div class="home-item">
+            <img src="images (3).jpeg">
+            <div class="home-text">
+                <h3>Equal Rights</h3>
+                <p>the principle that all people are born free and equal in dignity and rights.</p>
+            </div>
+        </div>
+
+        <div class="home-item">
+            <img src="images.png">
+            <div class="home-text">
+                <h3>Equal Opportunities</h3>
+                <p>All genders should have equal access to education, jobs, and leadership roles.</p>
+            </div>
+        </div>
+
+        <div class="home-item">
+            <img src="1774435687363.jpg">
+            <div class="home-text">
+                <h3>Respect & Inclusion</h3>
+                <p>Promoting respect helps build a society where everyone feels valued and included.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MEMBERS -->
+<div id="members" class="section">
+    <h2>Members</h2>
+    <div class="members">
+
+        <div class="card">
+            <img src="kdm.jpeg">
+            <h3>Kate Monzales</h3>
+            <p>Leader</p>
+        </div>
+
+        <div class="card">
+            <img src="gelo.jpeg">
+            <h3>Gelo Suralta</h3>
+            <p>Member</p>
+        </div>
+        
+                <div class="card">
+            <img src="jonil.jpg">
+            <h3>Jonil Soroño</h3>
+            <p>Member</p>
+        </div>
+        
+                <div class="card">
+            <img src="pakwan.jpeg">
+            <h3>Josegalo Pacquiao</h3>
+            <p>Member</p>
+        </div>
+        
+             <div class="card">
+            <img src="nash.jpeg">
+            <h3>Nash Adolfo</h3>
+            <p>Member</p>
+        </div>
+        
+             <div class="card">
+         <img src="jepre.jpeg">
+         <h3>Jeffrey Patindol</h3>
+         <p>Member</p>
+     </div>
+
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="section">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="images.png">
+        <img src="images (3).jpeg">
+        <img src="1774435687363.jpg">
+    </div>
+</div>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
